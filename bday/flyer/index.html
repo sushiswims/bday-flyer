@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ryan's bday :: flyer</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      padding: 40px 16px;
+    }
+
+    /* ── flyer card ── */
+    .flyer {
+      width: 480px;
+      background-color: #1e1e1e;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 4px 4px;
+      border: 1px solid #3d3d3d;
+      box-shadow: 0 0 60px rgba(0,0,0,0.9);
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── header ── */
+    .flyer-header {
+      background: #141414;
+      border-bottom: 2px solid #3d3d3d;
+      padding: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      min-height: 80px;
+      overflow: hidden;
+      position: relative;
+    }
+    .header-gifs {
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+    }
+    .header-gifs img {
+      height: 80px;
+      width: 80px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      opacity: 0.75;
+      filter: contrast(1.15) saturate(0.7);
+    }
+    .header-title-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 8px 12px 6px;
+    }
+    .site-name {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 30px;
+      color: #d0c0e8;
+      text-shadow: 2px 2px 0 #000, 0 0 16px rgba(180,140,220,0.35);
+      line-height: 1;
+    }
+    .site-sub {
+      font-family: 'VT323', monospace;
+      font-size: 13px;
+      color: #6050a0;
+      letter-spacing: 0.08em;
+      margin-top: 2px;
+    }
+
+    /* ── nav strip ── */
+    .nav-strip {
+      background: #252525;
+      border-bottom: 1px solid #3a3a3a;
+      padding: 4px 8px;
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+    .nav-strip span {
+      display: inline-block;
+      padding: 2px 7px;
+      background: #333;
+      border: 1px solid #555;
+      color: #888;
+      font-size: 9px;
+      text-transform: lowercase;
+      letter-spacing: 0.05em;
+    }
+    .nav-strip span.active {
+      background: #2e2240;
+      border-color: #4a3a6a;
+      color: #c8b0e8;
+    }
+
+    /* ── body ── */
+    .flyer-body {
+      padding: 14px;
+    }
+
+    /* ── shared box ── */
+    .box {
+      background: #252525;
+      border: 1px solid #3d3d3d;
+      margin-bottom: 8px;
+    }
+    .box-title {
+      background: #2e2240;
+      border-bottom: 1px solid #4a3a6a;
+      padding: 3px 8px;
+      font-size: 9px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #c8b0e8;
+    }
+    .box-body {
+      padding: 8px 10px;
+      line-height: 1.65;
+      color: #b8b8b8;
+      font-size: 11px;
+    }
+
+    /* ── hero post ── */
+    .post-header {
+      background: #2e2240;
+      border-bottom: 1px solid #4a3a6a;
+      padding: 5px 10px;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .post-date {
+      font-family: 'VT323', monospace;
+      font-size: 15px;
+      color: #6050a0;
+    }
+    .post-title {
+      font-size: 11px;
+      font-weight: bold;
+      color: #d0b8f0;
+    }
+    .post-body {
+      background: #222;
+      padding: 10px;
+      font-size: 11px;
+      color: #b0b0b0;
+      line-height: 1.7;
+    }
+    .post-body strong { color: #d8c8f0; }
+    .post-body em     { color: #9080b0; }
+
+    /* character float */
+    .char-float {
+      float: right;
+      margin: 0 0 8px 10px;
+    }
+    .char-float img {
+      display: block;
+      max-height: 130px;
+      width: auto;
+      object-fit: cover;
+      filter: contrast(1.1) saturate(0.8);
+    }
+
+    /* ── 2-col info grid ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .info-cell {
+      background: #1c1c2a;
+      border: 1px solid #3a3458;
+      padding: 6px 8px;
+    }
+    .info-cell .lbl {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: #6050a0;
+      margin-bottom: 3px;
+    }
+    .info-cell .val {
+      font-family: Verdana, sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      color: #d0b8f0;
+      line-height: 1.4;
+    }
+
+    /* ── divider gif ── */
+    .gif-divider {
+      text-align: center;
+      line-height: 0;
+      margin: 6px 0;
+    }
+    .gif-divider img { max-width: 100%; height: auto; }
+
+    /* ── tag strip ── */
+    .post-tags {
+      background: #1e1e1e;
+      border-top: 1px solid #333;
+      padding: 4px 8px;
+      font-size: 9px;
+      color: #555;
+    }
+    .post-tags span {
+      display: inline-block;
+      background: #2e2e3e;
+      border: 1px solid #4a4a6a;
+      color: #7060a0;
+      padding: 1px 5px;
+      margin-right: 3px;
+    }
+
+    /* ── 88x31 buttons ── */
+    .btn-row {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+      padding: 6px 0 2px;
+    }
+    .btn88 {
+      width: 88px;
+      height: 31px;
+      border: 1px solid #444;
+      font-family: 'VT323', monospace;
+      font-size: 13px;
+      text-align: center;
+      line-height: 29px;
+      color: #fff;
+      cursor: default;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn88:nth-child(1) { background: linear-gradient(135deg,#2a0a4a,#4a1a7a); color:#d0a0ff; }
+    .btn88:nth-child(2) { background: linear-gradient(135deg,#0a1a2a,#1a3a4a); color:#80c0ff; }
+    .btn88:nth-child(3) { background: linear-gradient(135deg,#1a0a0a,#3a1010); color:#ff8080; }
+    .btn88:nth-child(4) { background: linear-gradient(135deg,#0a1a0a,#1a3a1a); color:#80dd80; }
+    .btn88:nth-child(5) { background: linear-gradient(135deg,#2a1a0a,#4a3a00); color:#ffcc00; }
+
+    /* ── gif row ── */
+    .gif-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      justify-content: center;
+      padding: 6px 0;
+      line-height: 0;
+    }
+    .gif-row img {
+      height: 72px;
+      width: 72px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: contrast(1.1) saturate(0.75);
+      border: 1px solid #3d3d3d;
+    }
+
+    /* ── counter strip ── */
+    .counter-strip {
+      background: #111;
+      border-top: 1px solid #2a2a2a;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 4px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .counter-strip .label {
+      font-size: 9px;
+      color: #444;
+    }
+    .counter-digits {
+      font-family: 'VT323', monospace;
+      font-size: 18px;
+      color: #40dd40;
+      text-shadow: 0 0 5px #20aa20;
+      letter-spacing: 0.1em;
+      background: #0a0a0a;
+      border: 1px solid #1a3a1a;
+      padding: 1px 6px;
+    }
+    .counter-strip .note {
+      font-size: 9px;
+      color: #333;
+      font-style: italic;
+    }
+
+    /* ── footer ── */
+    .flyer-footer {
+      background: #141414;
+      border-top: 2px solid #3d3d3d;
+      padding: 6px 12px;
+      text-align: center;
+      font-size: 9px;
+      color: #444;
+      line-height: 1.9;
+    }
+    .flyer-footer span { color: #2e2e2e; }
+
+    @media print {
+      body { background: #000; padding: 0; min-height: unset; }
+      .flyer { box-shadow: none; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="flyer">
+
+  <!-- header -->
+  <div class="flyer-header">
+    <div class="header-gifs">
+      <img src="%20-110.jpg" alt="">
+      <img src="%20-111.jpg" alt="">
+    </div>
+    <div class="header-title-block">
+      <div class="site-name">ryan's birthday</div>
+      <div class="site-sub">ryansbday.net :: april 18th</div>
+    </div>
+  </div>
+
+  <!-- nav strip -->
+  <div class="nav-strip">
+    <span class="active">home</span>
+    <span>when</span>
+    <span>where</span>
+    <span>what to bring</span>
+    <span>the vibe</span>
+    <span>sign guestbook</span>
+  </div>
+
+  <div class="flyer-body">
+
+    <!-- main post -->
+    <div class="box" style="margin-bottom:8px;">
+      <div class="post-header">
+        <span class="post-date">april 18, 2026 · 08:00pm</span>
+        <span class="post-title">you have been invited</span>
+      </div>
+      <div class="post-body">
+        <div class="char-float">
+          <img src="%20-109.jpg" alt="">
+        </div>
+        <p style="margin-bottom:8px;">
+          hai. welcome. i am having a little bday ki and you're invited.<br>
+        </p>
+        <p>
+          it's on <strong>saturday april 18th</strong> at
+          <strong>2837 einstein way, unit 4-301.</strong>
+          you can arrive starting at <strong>8pm.</strong>
+        </p>
+      </div>
+      <div class="post-tags">
+        <span>birthday</span>
+        <span>april 18</span>
+        <span>byob</span>
+        <span>bring a home made dish or just buy one</span>
+        <span>cozy vibes</span>
+        <span>but yall can drink idgaf</span>
+      </div>
+    </div>
+
+    <!-- gif divider -->
+    <div class="gif-divider">
+      <img src="https://blob.gifcities.org/gifcities/FKG7BAQCSJLEKZ7ZP4QGUJMCCTPZZBLI.gif" alt="">
+    </div>
+
+    <!-- info grid -->
+    <div class="info-grid">
+      <div class="info-cell">
+        <div class="lbl">when</div>
+        <div class="val">Saturday, April 18th<br>Doors @ 8pm</div>
+      </div>
+      <div class="info-cell">
+        <div class="lbl">where</div>
+        <div class="val">2837 Einstein Way<br>Unit 4-301</div>
+      </div>
+      <div class="info-cell">
+        <div class="lbl">potluck</div>
+        <div class="val">bring food.<br><span style="font-weight:normal;font-size:10px;color:#888;">you can cook a dish, or buy it idc</span></div>
+      </div>
+      <div class="info-cell">
+        <div class="lbl">also</div>
+        <div class="val">BYOB.<br><span style="font-weight:normal;font-size:10px;color:#888;">bring whatever you're drinking. ya'll can drink ofc.</span></div>
+      </div>
+    </div>
+
+    <!-- vibe box -->
+    <div class="box">
+      <div class="box-title">some notes</div>
+      <div class="box-body" style="font-style:italic;color:#999;font-size:11px;">
+        just wanna eat with oomfs and roll around. it's gonna be small but lit asf. i would love if you could bring a meal you cooked, but of course if you are busy you can just buy from publix
+      </div>
+    </div>
+
+    <!-- gif row -->
+    <div class="gif-row">
+      <img src="%20-109.jpg" alt="">
+      <img src="%20-109%20copy.jpg" alt="">
+      <img src="%20-110%20copy.jpg" alt="">
+      <img src="Jill%20Valentine.jpg" alt="" style="image-rendering:pixelated;">
+    </div>
+
+    <!-- counter strip -->
+    <div class="counter-strip">
+      <span class="label">visitors:</span>
+      <span class="counter-digits" id="counter">000000</span>
+      <span class="note">best viewed in ie6 @ 800×600</span>
+    </div>
+
+    <!-- 88x31 buttons -->
+    <div class="btn-row">
+      <div class="btn88">byob!!!</div>
+      <div class="btn88">bring food</div>
+      <div class="btn88">no drama</div>
+      <div class="btn88">dress cozy</div>
+      <div class="btn88">april 18th</div>
+    </div>
+
+  </div><!-- /flyer-body -->
+
+  <!-- footer -->
+  <div class="flyer-footer">
+    april 18th · 8pm · 2837 einstein way unit 4-301 · byob · bring food<br>
+    <span>© ryan's bday dot net 2026 · please do not steal my layout</span>
+  </div>
+
+</div><!-- /flyer -->
+
+<script>
+  const n = 420137 + Math.floor(Math.random() * 9999);
+  document.getElementById('counter').textContent = String(n).padStart(6, '0');
+</script>
+
+</body>
+</html>

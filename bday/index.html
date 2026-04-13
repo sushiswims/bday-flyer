@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ryan's bday :: april 18th</title>
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    /* ── reset + base ── */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #1e1e1e;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 4px 4px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 11px;
+      color: #c0c0c0;
+      padding-bottom: 40px;
+    }
+
+    a { color: #b8a0d8; text-decoration: none; }
+    a:hover { text-decoration: underline; color: #d8c0f8; }
+
+    /* ── outer wrapper ── */
+    #wrap {
+      width: 780px;
+      margin: 0 auto;
+    }
+
+    /* ── header ── */
+    #header {
+      width: 100%;
+      height: 100px;
+      background: #141414;
+      border-bottom: 2px solid #3a3a3a;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    #header-computers {
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      gap: 0;
+      padding-left: 4px;
+    }
+    #header-computers img {
+      height: 80px;
+      width: auto;
+      image-rendering: pixelated;
+      opacity: 0.85;
+    }
+    #site-title {
+      font-family: 'Kaushan Script', cursive;
+      font-size: 42px;
+      color: #d0c0e8;
+      text-shadow: 2px 2px 0 #000, 0 0 20px rgba(180,140,220,0.4);
+      padding-right: 16px;
+      padding-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── nav strip ── */
+    #nav-strip {
+      background: #252525;
+      border-bottom: 1px solid #3a3a3a;
+      border-top: 1px solid #111;
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+    #nav-strip a {
+      display: inline-block;
+      padding: 2px 8px;
+      background: #333;
+      border: 1px solid #555;
+      color: #aaa;
+      font-size: 10px;
+      text-transform: lowercase;
+    }
+    #nav-strip a:hover { background: #444; color: #ddd; text-decoration: none; }
+
+    /* ── main 3-col layout ── */
+    #main {
+      display: grid;
+      grid-template-columns: 162px 1fr 172px;
+      gap: 0;
+      align-items: start;
+      padding-top: 8px;
+    }
+
+    /* ── shared box style ── */
+    .box {
+      background: #252525;
+      border: 1px solid #3d3d3d;
+      margin-bottom: 7px;
+    }
+    .box-title {
+      background: #2e2240;
+      border-bottom: 1px solid #4a3a6a;
+      padding: 3px 7px;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c8b0e8;
+    }
+    .box-body {
+      padding: 7px;
+      line-height: 1.6;
+    }
+
+    /* ── LEFT COLUMN ── */
+    #col-left {
+      padding: 0 7px 0 0;
+    }
+
+    .profile-pic-wrap {
+      text-align: center;
+      padding: 8px 6px 4px;
+      border-bottom: 1px solid #3d3d3d;
+    }
+    .profile-pic-wrap img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border: 1px solid #555;
+      display: block;
+      margin: 0 auto 4px;
+      image-rendering: pixelated;
+    }
+    .profile-name {
+      font-size: 11px;
+      font-weight: bold;
+      color: #d0b8f0;
+      text-align: center;
+    }
+    .profile-status {
+      font-size: 9px;
+      color: #888;
+      text-align: center;
+      font-style: italic;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 3px 7px;
+      border-bottom: 1px solid #333;
+      font-size: 10px;
+      color: #a8a8a8;
+    }
+    .nav-links a:before { content: '› '; color: #7060a0; }
+    .nav-links a:hover { background: #2e2e2e; color: #d0d0d0; }
+
+    .counter-box {
+      text-align: center;
+      padding: 6px;
+    }
+    .counter-label { font-size: 9px; color: #666; margin-bottom: 3px; }
+    .counter-digits {
+      font-family: 'VT323', monospace;
+      font-size: 22px;
+      color: #80ff80;
+      text-shadow: 0 0 6px #40a040;
+      letter-spacing: 0.1em;
+      display: block;
+      background: #0a0a0a;
+      border: 1px solid #2a4a2a;
+      padding: 2px 4px;
+    }
+
+    /* 88x31 buttons */
+    .buttons-box .box-body {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 6px;
+    }
+    .btn88 {
+      width: 88px;
+      height: 31px;
+      border: 1px solid #444;
+      font-family: 'VT323', monospace;
+      font-size: 12px;
+      text-align: center;
+      line-height: 29px;
+      color: #fff;
+      cursor: default;
+      overflow: hidden;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .btn88:nth-child(1) { background: linear-gradient(135deg,#2a0a4a,#4a1a7a); color:#d0a0ff; }
+    .btn88:nth-child(2) { background: linear-gradient(135deg,#0a2a0a,#1a4a1a); color:#80ff80; }
+    .btn88:nth-child(3) { background: linear-gradient(135deg,#2a2a0a,#4a3a00); color:#ffcc00; }
+    .btn88:nth-child(4) { background: linear-gradient(135deg,#2a0a0a,#4a1010); color:#ff8080; }
+
+    /* ── CENTER COLUMN ── */
+    #col-center {
+      padding: 0 7px;
+    }
+
+    .post-box { margin-bottom: 7px; }
+    .post-header {
+      background: #2e2240;
+      border-bottom: 1px solid #4a3a6a;
+      padding: 4px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .post-date { font-size: 10px; color: #8878a8; font-family: 'VT323', monospace; font-size: 14px; }
+    .post-title { font-size: 12px; font-weight: bold; color: #d0b8f0; }
+    .post-body {
+      padding: 10px;
+      background: #222;
+      line-height: 1.75;
+      color: #b8b8b8;
+    }
+
+    /* character float */
+    .char-float {
+      float: right;
+      margin: 0 0 10px 12px;
+      text-align: center;
+    }
+    .char-float img {
+      display: block;
+      image-rendering: pixelated;
+      max-height: 140px;
+      width: auto;
+    }
+
+    .post-body p { margin-bottom: 8px; }
+    .post-body strong { color: #d8c8f0; }
+    .post-body em { color: #a090c0; }
+
+    .post-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .info-cell {
+      background: #1c1c2a;
+      border: 1px solid #3a3458;
+      padding: 6px 8px;
+    }
+    .info-cell .lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: #7060a0;
+      margin-bottom: 2px;
+    }
+    .info-cell .val {
+      font-size: 12px;
+      font-weight: bold;
+      color: #d0b8f0;
+      line-height: 1.3;
+    }
+
+    .divider-gif {
+      text-align: center;
+      margin: 8px 0;
+      line-height: 0;
+    }
+    .divider-gif img { max-width: 100%; }
+
+    /* sparkle row in post */
+    .sparkle-strip {
+      text-align: center;
+      margin: 6px 0;
+      line-height: 0;
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .sparkle-strip img { height: 24px; width: auto; }
+
+    /* post footer badges */
+    .post-tags {
+      padding: 5px 10px;
+      background: #1e1e1e;
+      border-top: 1px solid #333;
+      font-size: 9px;
+      color: #666;
+    }
+    .post-tags span {
+      display: inline-block;
+      background: #2e2e3e;
+      border: 1px solid #4a4a6a;
+      color: #9080b0;
+      padding: 1px 6px;
+      margin-right: 3px;
+    }
+
+    /* bottom 88x31 strip in center */
+    .btn-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      padding: 6px 0;
+    }
+    .btn-strip .btn88 { width: 88px; }
+
+    /* gif grid */
+    .gif-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 7px;
+      background: #1e1e1e;
+    }
+    .gif-cell {
+      aspect-ratio: 1;
+      overflow: hidden;
+      border: 1px solid #3d3d3d;
+      background: #141414;
+    }
+    .gif-cell img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    /* ── RIGHT COLUMN ── */
+    #col-right {
+      padding: 0 0 0 7px;
+    }
+
+    /* music player */
+    .player-box .box-body {
+      padding: 6px;
+      background: #0e0e0e;
+    }
+    .player-screen {
+      background: #0a1a0a;
+      border: 1px solid #1a3a1a;
+      color: #40dd40;
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      padding: 4px 6px;
+      margin-bottom: 4px;
+      line-height: 1.4;
+      min-height: 44px;
+      overflow: hidden;
+    }
+    .player-screen .track { color: #80ff80; }
+    .player-screen .artist { color: #50aa50; font-size: 12px; }
+    .player-controls {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 4px;
+    }
+    .player-controls span {
+      display: inline-block;
+      background: #222;
+      border: 1px solid #444;
+      color: #888;
+      padding: 1px 6px;
+      font-family: 'VT323', monospace;
+      font-size: 14px;
+      cursor: default;
+    }
+    .player-label { font-size: 9px; color: #404040; text-align: center; }
+
+    /* recently played */
+    .recent-track {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 0;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .recent-track:last-child { border-bottom: none; }
+    .track-thumb {
+      width: 28px; height: 28px;
+      background: #333;
+      border: 1px solid #444;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+    }
+    .track-info { overflow: hidden; }
+    .track-name { color: #bbb; font-size: 10px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .track-artist { color: #666; font-size: 9px; }
+
+    /* updates */
+    .update-item {
+      padding: 3px 0;
+      border-bottom: 1px solid #2e2e2e;
+      font-size: 10px;
+      line-height: 1.5;
+      color: #aaa;
+    }
+    .update-item:last-child { border-bottom: none; }
+    .update-date { color: #6050a0; font-size: 9px; }
+
+    /* right side gifs */
+    .right-gif { text-align: center; margin: 4px 0; line-height: 0; }
+    .right-gif img { max-width: 100%; height: auto; }
+
+    /* ── footer ── */
+    #footer {
+      width: 780px;
+      margin: 12px auto 0;
+      text-align: center;
+      border-top: 1px solid #333;
+      padding-top: 10px;
+      font-size: 9px;
+      color: #555;
+      line-height: 2;
+    }
+  </style>
+</head>
+<body>
+
+<div id="wrap">
+
+  <!-- ── HEADER ── -->
+  <div id="header">
+    <div id="header-computers">
+      <img src="./flyer/%20-110.jpg" alt="" style="object-fit:cover;object-position:center top;filter:contrast(1.1) saturate(0.6);">
+      <img src="./flyer/%20-111.jpg" alt="" style="object-fit:cover;object-position:center top;filter:contrast(1.1) saturate(0.6);">
+      <img src="./flyer/%20-109.jpg" alt="" style="object-fit:cover;object-position:center top;filter:contrast(1.1) saturate(0.6);">
+    </div>
+    <div id="site-title">ryan's birthday</div>
+  </div>
+
+  <!-- ── NAV STRIP ── -->
+  <div id="nav-strip">
+    <a href="#">home</a>
+    <a href="#">when</a>
+    <a href="#">where</a>
+    <a href="#">what to bring</a>
+    <a href="#">the vibe</a>
+    <a href="#">add me on myspace</a>
+    <a href="#">sign guestbook</a>
+  </div>
+
+  <!-- ── 3-COL BODY ── -->
+  <div id="main">
+
+    <!-- LEFT COLUMN -->
+    <div id="col-left">
+
+      <div class="box">
+        <div class="box-title">profile</div>
+        <div class="profile-pic-wrap">
+          <img src="./flyer/Jill%20Valentine.jpg" alt="ryan" style="image-rendering:pixelated;">
+          <div class="profile-name">ryan</div>
+          <div class="profile-status">haunted. cozy. 18th.</div>
+          <div class="profile-status" style="margin-top:3px;">april 18th · unit 4-301</div>
+        </div>
+        <div class="nav-links">
+          <a href="#">about me</a>
+          <a href="#">when is it</a>
+          <a href="#">where is it</a>
+          <a href="#">what to bring</a>
+          <a href="#">dress code (cozy)</a>
+          <a href="#">the vibe check</a>
+          <a href="#">contact ryan</a>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">visitor count</div>
+        <div class="counter-box">
+          <div class="counter-label">you are visitor #</div>
+          <span class="counter-digits" id="counter">000000</span>
+          <div class="counter-label" style="margin-top:3px;">thanks for coming!!</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">quick info</div>
+        <div class="box-body" style="font-size:10px;line-height:1.8;">
+          <strong style="color:#c0a8e0;">when:</strong><br>
+          saturday, april 18th<br>
+          doors @ 8pm<br><br>
+          <strong style="color:#c0a8e0;">where:</strong><br>
+          2837 einstein way<br>
+          unit 4-301<br><br>
+          <strong style="color:#c0a8e0;">bring:</strong><br>
+          food + byob<br><br>
+          <strong style="color:#c0a8e0;">dress:</strong><br>
+          cozy. comfy. cute.
+        </div>
+      </div>
+
+      <div class="box buttons-box">
+        <div class="box-title">links</div>
+        <div class="box-body">
+          <div class="btn88">byob!!!</div>
+          <div class="btn88">bring food</div>
+          <div class="btn88">no drama</div>
+          <div class="btn88">dress cozy</div>
+        </div>
+      </div>
+
+      <div class="right-gif">
+        <img src="./flyer/%20-110%20copy.jpg" alt="" style="width:100%;object-fit:cover;filter:contrast(1.1);">
+      </div>
+      <div class="right-gif">
+        <img src="./flyer/%20-109%20copy.jpg" alt="" style="width:100%;object-fit:cover;object-position:center top;filter:contrast(1.1);">
+      </div>
+
+    </div>
+
+    <!-- CENTER COLUMN -->
+    <div id="col-center">
+
+      <div class="box post-box">
+        <div class="post-header">
+          <span class="post-date">april 18, 2026 · 08:00pm</span>
+          <span class="post-title">you are cordially invited</span>
+        </div>
+        <div class="post-body">
+
+          <div class="char-float">
+            <img src="./flyer/%20-109.jpg" alt="" style="filter:contrast(1.1) saturate(0.8);">
+          </div>
+
+          <p>
+            hello!!! welcome to my website. this is where i tell you about my birthday party
+            because i'm not texting everyone individually, that's exhausting.
+          </p>
+          <p>
+            it's on <strong>saturday april 18th</strong> at <strong>2837 einstein way, unit 4-301.</strong>
+            doors open at <strong>8pm.</strong>
+          </p>
+
+          <div class="sparkle-strip">
+            <img src="https://blob.gifcities.org/gifcities/FKG7BAQCSJLEKZ7ZP4QGUJMCCTPZZBLI.gif" alt="">
+          </div>
+
+          <div class="post-info-grid">
+            <div class="info-cell">
+              <div class="lbl">when</div>
+              <div class="val">Saturday<br>April 18th · 8pm</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">where</div>
+              <div class="val">2837 Einstein Way<br>Unit 4-301</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">the assignment</div>
+              <div class="val">bring food.<br>cook it, bake it, pick it<br>up from Publix. idc.</div>
+            </div>
+            <div class="info-cell">
+              <div class="lbl">also</div>
+              <div class="val">BYOB.<br>bring your own drinks.<br>no exceptions.</div>
+            </div>
+          </div>
+
+          <div class="sparkle-strip">
+            <img src="https://blob.gifcities.org/gifcities/2HHZGPWZMKZ3MFN2EHBQV7MDECZ5E73Y.gif" alt="">
+            <img src="https://blob.gifcities.org/gifcities/CR5KVHIVCF2QF22CUPORE2UJWGGESLH3.gif" alt="">
+            <img src="https://blob.gifcities.org/gifcities/DTCJAANKYN4SCMMA27DJSKHE5ILT67RB.gif" alt="">
+            <img src="https://blob.gifcities.org/gifcities/4U2WMJ6YFRQZCL4S6EKI4A5X7P22BIRL.gif" alt="">
+          </div>
+
+          <p>
+            <strong>a note on vibes:</strong> this is <em>not</em> a party party. it's cozy. it's chill.
+            we're gonna eat good food, drink our drinks, and just twerk a little. leave the chaos at the door.
+          </p>
+          <p style="font-size:10px;color:#888;">
+            if you're lost or the door's locked, text me. don't just stand outside.
+          </p>
+
+        </div>
+        <div class="post-tags">
+          <span>birthday</span>
+          <span>april 18</span>
+          <span>byob</span>
+          <span>bring food</span>
+          <span>cozy vibes</span>
+          <span>no drama</span>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">vibes only :: gif gallery</div>
+        <div class="gif-grid">
+          <div class="gif-cell"><img src="./flyer/%20-109.jpg" alt="" style="filter:contrast(1.15) saturate(0.7);"></div>
+          <div class="gif-cell"><img src="./flyer/%20-110.jpg" alt="" style="filter:contrast(1.1) saturate(0.75);"></div>
+          <div class="gif-cell"><img src="./flyer/%20-111.jpg" alt="" style="filter:contrast(1.1) saturate(0.7);"></div>
+          <div class="gif-cell"><img src="./flyer/Jill%20Valentine.jpg" alt="" style="image-rendering:pixelated;object-position:center center;"></div>
+        </div>
+      </div>
+
+      <div class="btn-strip">
+        <div class="btn88">byob!!!</div>
+        <div class="btn88">bring food</div>
+        <div class="btn88">dress cozy</div>
+        <div class="btn88">no drama pls</div>
+        <div class="btn88">april 18th</div>
+        <div class="btn88">8pm sharp</div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div id="col-right">
+
+      <div class="box">
+        <div class="box-title">updates</div>
+        <div class="box-body">
+          <div class="update-item">
+            <span class="update-date">apr 12 —</span> site is up!! you're invited. don't forget food.
+          </div>
+          <div class="update-item">
+            <span class="update-date">apr 10 —</span> venue confirmed. unit 4-301. buzz when you get there.
+          </div>
+          <div class="update-item">
+            <span class="update-date">apr 8 —</span> byob confirmed. bring whatever you're drinking.
+          </div>
+          <div class="update-item">
+            <span class="update-date">apr 5 —</span> it's my birthday month btw. just so you know.
+          </div>
+        </div>
+      </div>
+
+      <div class="box player-box">
+        <div class="box-title">now playing</div>
+        <div class="box-body">
+          <div class="player-screen">
+            <div class="track">how to disappear completely</div>
+            <div class="artist">radiohead</div>
+          </div>
+          <div class="player-controls">
+            <span>|◄</span>
+            <span>▶</span>
+            <span>■</span>
+            <span>►|</span>
+          </div>
+          <div class="player-label">web deck player v2.3</div>
+        </div>
+      </div>
+
+      <div class="box">
+        <div class="box-title">recently played</div>
+        <div class="box-body">
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">OK<br>Comp</div>
+            <div class="track-info">
+              <div class="track-name">paranoid android</div>
+              <div class="track-artist">radiohead</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">White<br>Pony</div>
+            <div class="track-info">
+              <div class="track-name">change (in the house of flies)</div>
+              <div class="track-artist">deftones</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">Mag<br>dal.</div>
+            <div class="track-info">
+              <div class="track-name">cellophane</div>
+              <div class="track-artist">fka twigs</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">Take<br>Me</div>
+            <div class="track-info">
+              <div class="track-name">frontline</div>
+              <div class="track-artist">kelela</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">Kid A</div>
+            <div class="track-info">
+              <div class="track-name">how to disappear completely</div>
+              <div class="track-artist">radiohead</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">White<br>Pony</div>
+            <div class="track-info">
+              <div class="track-name">digital bath</div>
+              <div class="track-artist">deftones</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">LP1</div>
+            <div class="track-info">
+              <div class="track-name">two weeks</div>
+              <div class="track-artist">fka twigs</div>
+            </div>
+          </div>
+          <div class="recent-track">
+            <div class="track-thumb" style="background:#1a1a1a;font-size:9px;color:#666;text-align:center;line-height:1.2;padding:2px;">Take<br>Me</div>
+            <div class="track-info">
+              <div class="track-name">lmk</div>
+              <div class="track-artist">kelela</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-gif">
+        <img src="./flyer/%20-109%20copy.jpg" alt="" style="width:100%;object-fit:cover;object-position:center top;filter:contrast(1.1);">
+      </div>
+
+      <div class="box">
+        <div class="box-title">this is not a party party</div>
+        <div class="box-body" style="font-size:10px;line-height:1.7;color:#999;font-style:italic;">
+          "it's cozy. it's chill. we're gonna eat good food, drink our drinks, and just twerk a little."
+        </div>
+      </div>
+
+      <div class="right-gif">
+        <img src="./flyer/%20-110%20copy.jpg" alt="" style="width:100%;object-fit:cover;filter:contrast(1.1);">
+      </div>
+
+    </div>
+
+  </div><!-- /main -->
+
+  <!-- ── FOOTER ── -->
+  <div id="footer">
+    ryan's birthday · april 18th · 8pm · 2837 einstein way unit 4-301 · byob · bring food<br>
+    best viewed in 1024×768 · internet explorer 6 · last updated april 12, 2026<br>
+    <span style="color:#3a3a3a;">© ryan's bday dot net 2026. all rights reserved. please do not steal my layout.</span>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+  // hit counter
+  const n = 420137 + Math.floor(Math.random() * 9999);
+  document.getElementById('counter').textContent = String(n).padStart(6, '0');
+</script>
+
+</body>
+</html>
